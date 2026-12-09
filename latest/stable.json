@@ -1,44 +1,44 @@
 {
-  "version": "1.3.4",
+  "version": "1.3.5",
   "channel": "stable",
-  "date": "2026-11-15",
-  "notes": "Pequenas correções\n- Agradecimento da Yoru em toda doação: Quem fazia uma doação avulsa no Ko-fi (o Café, por exemplo) podia não receber a mensagem de agradecimento da Yoru. \n- Iniciar com o sistema respeita a sua escolha: Se você desativou o Yoru em \"Inicializar\" do Gerenciador de Tarefas do Windows, ele não liga de novo sozinho \n- O recado fica com a sua conta: Ao trocar de conta, o recado, o nome e os pronomes do perfil não passam mais para a conta nova. Cada conta ",
+  "date": "2026-12-09",
+  "notes": "Preparando a próxima versão\n- Sua conta vai junto para o app novo: No celular, esta versão deixa a sua conta e o seu nome prontos para o novo Yoru, que vem por aí. Basta abrir o ",
   "platforms": {
     "darwin-arm64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.4\",\"platform\":\"darwin-arm64\",\"fileName\":\"Yoru-1.3.4-arm64.dmg\",\"size\":135266950,\"sha256\":\"d4afcae081373cb3913aaef6771c4493ebcfdab0dd034caa48ebdebcb37cd22e\",\"notes\":\"Pequenas correções\",\"createdAt\":1794761472226}",
-        "signature": "gNBCkmE18ZNiN1ugTW1AhEttJ+XfrI+LFJcIvbrcUFxbmxTK1BdAAGNKqPOCNXLd06YN004Lcck7C80zk5J7Dw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.5\",\"platform\":\"darwin-arm64\",\"fileName\":\"Yoru-1.3.5-arm64.dmg\",\"size\":135266973,\"sha256\":\"6d0e92eb256e4d1d5b024df5f56f833032ae1e00b7ae0f1309d067e731d08f71\",\"notes\":\"Preparando a próxima versão\",\"createdAt\":1796860184837}",
+        "signature": "I3zRvzZB3977YSYqv/8V1DGRf/51BlE0OYwfBiObnd7P9m6TIbhT1cyvGq0H3TXsc5J/Dc2XitFG0XhHqSrwCw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.4/Yoru-1.3.4-arm64.dmg"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5-arm64.dmg"
     },
     "darwin-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.4\",\"platform\":\"darwin-x64\",\"fileName\":\"Yoru-1.3.4-x64.dmg\",\"size\":142101792,\"sha256\":\"8114dd43808c6c09314060aa4b35a1ee79c46a96da4432ebac2395a6e1a57d8b\",\"notes\":\"Pequenas correções\",\"createdAt\":1794761471996}",
-        "signature": "HsZRQYU+rDKtubaH29io0RZixpRSCl3DJBZLSO6tERqkjNAuwmBTpvD2TbH4pSegOBTCsprv5o/YhUOnNtpRBw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.5\",\"platform\":\"darwin-x64\",\"fileName\":\"Yoru-1.3.5-x64.dmg\",\"size\":142101644,\"sha256\":\"f2c10feb02572edae9349e212692f6fac0d126828398fdb5ac2ab5b72b00bf1f\",\"notes\":\"Preparando a próxima versão\",\"createdAt\":1796860184670}",
+        "signature": "+/HA/ATLQpRt15yglGooDN/leWdd4POvyllAf26gZq1klh2cMHkGfWw4qKD3neb6DtnZdJDAj4K7+3CN9h+kCQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.4/Yoru-1.3.4-x64.dmg"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5-x64.dmg"
     },
     "linux-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.4\",\"platform\":\"linux-x64\",\"fileName\":\"Yoru-1.3.4.AppImage\",\"size\":141837717,\"sha256\":\"aee31285a9b7c4c382dbb72a910214e8d3ba125d4f3b0cc4da92075f6c4ad949\",\"notes\":\"Pequenas correções\",\"createdAt\":1794761346263}",
-        "signature": "XaGe7kQwCBidxwillWWsPEqFJvknwlA9ZWs8y7X2qpMSMH1X0haVfRREC/AuIqt6mfhWGDDmv8x1au2+pbR3BA=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.5\",\"platform\":\"linux-x64\",\"fileName\":\"Yoru-1.3.5.AppImage\",\"size\":141837206,\"sha256\":\"9e70d2b533e11fb40acb5f1543c5afcd3a38d7adc40d2dfcbda3f15b41901a21\",\"notes\":\"Preparando a próxima versão\",\"createdAt\":1796860017315}",
+        "signature": "Sfo2LWL3cTrYHnKHyYoWPh7wEmGSIbSrROK9y5pawXxQXd/N0QzgRv4QWfpz2BqKzTBzksP3cU/S4/Wx5pbTDw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.4/Yoru-1.3.4.AppImage"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5.AppImage"
     },
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.4\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.3.4.exe\",\"size\":120080606,\"sha256\":\"c920c4d20bba7cf4c0d2484c1608e4dcecba4506731fce761245ad266ae7c0fa\",\"notes\":\"Pequenas correções\",\"createdAt\":1794761475321}",
-        "signature": "h6aZ21Qf2lDoc99u8STr8+rjUvYdBxWjwsVawkr4xdpsABbLZun448+1VuUz1PAU5jTTE2j++WiU23KF3XnhBw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.5\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.3.5.exe\",\"size\":120080723,\"sha256\":\"4da8bc14af7ed673ae82a9589a1c758fd89805d655732631ed6f5e6542fc180f\",\"notes\":\"Preparando a próxima versão\",\"createdAt\":1796860088896}",
+        "signature": "rMvRkJBeMtVIAmpwYr9OaJMFCrGUn82t6b2KjsIkBOo8AOxa9huQsXAThOrTl3fTW9FnyXqGVnrOEGqAAo7YCA=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.4/Yoru-Setup-1.3.4.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-Setup-1.3.5.exe"
     }
   },
   "android": {
-    "version": "1.3.4",
-    "versionCode": 1030499,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.4/Yoru-1.3.4.apk",
-    "size": 13980036,
-    "sha256": "569db9597dc8aab7457f5e852e5e168338f25a5661181ebd6225ef88ef5ecbab"
+    "version": "1.3.5",
+    "versionCode": 1030599,
+    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5.apk",
+    "size": 13980892,
+    "sha256": "725cd8260cc157c921915107860d89fbf5666d9a46e2e13cf93eb8f14111b632"
   },
   "web": {
     "url": "https://yoruapp.com.br"
