@@ -1,0 +1,108 @@
+# APK do Yoru em Tauri (1.4.0+), assinado com a MESMA chave do Capacitor (segredos ANDROID_*), para instalar por cima do 1.3.4.
+# Só gera o arquivo (artefato, 3 dias): NÃO publica release, índice nem site. O lancamento.yml segue sendo o do Electron/Capacitor.
+# Disparo manual: versao = a do package.json no ref (ex.: 1.4.0-beta.2); ref = claude/beta-1.4.0.
+name: APK Tauri (assinado, sem publicar)
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão (igual à do package.json do ref)'
+        required: true
+        type: string
+      ref:
+        description: 'Branch, tag ou commit do Yoru-team/Yoru'
+        required: true
+        default: claude/beta-1.4.0
+        type: string
+permissions:
+  contents: read
+env:
+  SOURCE_REPO: Yoru-team/Yoru
+  VERSAO: ${{ inputs.versao }}
+jobs:
+  android-tauri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      YORU_CLOUD_URL: ${{ vars.VITE_SUPABASE_URL }}
+      YORU_CLOUD_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      YORU_REQUIRE_CLOUD: '1'
+      NDK_VERSION: 27.3.13750724
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.YORU_SOURCE_DEPLOY_KEY }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Rust com os alvos do Android
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+      - name: NDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "platforms;android-37" "build-tools;37.0.0" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: android-tauri-${{ hashFiles('**/Cargo.lock') }}
+      - run: npm ci
+      - name: Firebase (só se o segredo existir)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > "$RUNNER_TEMP/google-services.json"
+            echo "YORU_GOOGLE_SERVICES=$RUNNER_TEMP/google-services.json" >> "$GITHUB_ENV"
+          fi
+      - name: Gerar o projeto Gradle e assinar o release
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          V="$VERSAO"
+          CODE=$(node -e "const [c,p]=process.argv[1].split('-');const [a,b,d]=c.split('.').map(Number);console.log(a*1e6+b*1e4+d*100+(p?Number(p.split('.')[1]):99))" "$V")
+          npx tauri android init --ci
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yoru.jks"
+          # entrega a assinatura ao Gradle gerado: o bloco `release` ganha o signingConfig (idempotente)
+          node -e "
+            const fs=require('fs');const f='src-tauri/gen/android/app/build.gradle.kts';let t=fs.readFileSync(f,'utf8');
+            if(!t.includes('yoruRelease')){
+              t=t.replace('buildTypes {',
+                'signingConfigs { create(\"yoruRelease\") {\n storeFile = file(System.getenv(\"ANDROID_KEYSTORE_FILE\"))\n storePassword = System.getenv(\"ANDROID_KEYSTORE_PASSWORD\")\n keyAlias = System.getenv(\"ANDROID_KEY_ALIAS\")\n keyPassword = System.getenv(\"ANDROID_KEY_PASSWORD\")\n } }\n    buildTypes {');
+              t=t.replace('getByName(\"release\") {','getByName(\"release\") {\n            signingConfig = signingConfigs.getByName(\"yoruRelease\")');
+              fs.writeFileSync(f,t);
+            }"
+          printf 'tauri.android.versionName=%s\ntauri.android.versionCode=%s\n' "$V" "$CODE" > src-tauri/gen/android/app/tauri.properties
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/yoru.jks"
+          npx tauri android build --apk --target aarch64
+          mkdir -p dist-android
+          cp src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk "dist-android/Yoru-$V.apk" \
+            || cp src-tauri/gen/android/app/build/outputs/apk/arm64/release/*.apk "dist-android/Yoru-$V.apk"
+          rm -f "$RUNNER_TEMP/yoru.jks"
+      - name: Conferir o pacote e a assinatura
+        run: |
+          APK=$(ls dist-android/*.apk)
+          AAPT="$ANDROID_HOME/build-tools/37.0.0/aapt2"
+          "$AAPT" dump badging "$APK" | grep -E "^package: name='app.yoru.mobile' " || { echo 'pacote errado'; exit 1; }
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | head -3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android
+          if-no-files-found: error
+          retention-days: 3
+          path: dist-android/*.apk
