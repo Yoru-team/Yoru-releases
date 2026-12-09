@@ -77,6 +77,8 @@ jobs:
         run: |
           V="$VERSAO"
           CODE=$(node -e "const [c,p]=process.argv[1].split('-');const [a,b,d]=c.split('.').map(Number);console.log(a*1e6+b*1e4+d*100+(p?Number(p.split('.')[1]):99))" "$V")
+          # o tauri regrava o tauri.properties a partir da versão do tauri.conf.json: alinha com a pedida
+          sed -i -E "0,/\"version\": *\"[^\"]*\"/s//\"version\": \"$V\"/" src-tauri/tauri.conf.json
           npx tauri android init --ci
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/yoru.jks"
           # entrega a assinatura ao Gradle gerado: o bloco `release` ganha o signingConfig (idempotente)
