@@ -48,7 +48,8 @@ jobs:
           rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
       - name: NDK
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "platforms;android-37" "build-tools;37.0.0" >/dev/null
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "platforms;android-37.0" "build-tools;36.0.0" >/dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
           echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -97,9 +98,9 @@ jobs:
       - name: Conferir o pacote e a assinatura
         run: |
           APK=$(ls dist-android/*.apk)
-          AAPT="$ANDROID_HOME/build-tools/37.0.0/aapt2"
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt2"
           "$AAPT" dump badging "$APK" | grep -E "^package: name='app.yoru.mobile' " || { echo 'pacote errado'; exit 1; }
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | head -3
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" | head -3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: android
