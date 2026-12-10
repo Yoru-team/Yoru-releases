@@ -1,0 +1,118 @@
+# Beta do app novo (Tauri) no CELULAR: compila o APK assinado (android-tauri.yml), cria a release de pré-lançamento e põe o
+# APK no campo `android` do latest/beta.json. O desktop do índice não muda (os campos `platforms` ficam como estão).
+# Agendado para 19/12/2026 00:05 de Brasília (03:05 UTC), logo depois do prazo da transição (18/12 23:59): antes disso, quem
+# tem a badge beta e ainda não abriu a 1.3.5 pularia para o app novo sem levar a conta (decisão do Erick, 10/12).
+# Disparo manual: publicar=false só compila e mostra o índice que seria publicado (ensaio).
+name: Beta do celular (Tauri)
+on:
+  schedule:
+    - cron: '5 3 19 12 *'
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar de verdade (desmarcado = ensaio, nada sai)'
+        type: boolean
+        default: false
+      ref:
+        description: 'Branch, tag ou commit do Yoru-team/Yoru'
+        default: claude/beta-1.4.0
+        type: string
+permissions:
+  contents: read
+env:
+  SOURCE_REPO: Yoru-team/Yoru
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.v.outputs.versao }}
+      ref: ${{ steps.v.outputs.ref }}
+      publicar: ${{ steps.v.outputs.publicar }}
+    steps:
+      - name: Só em 2026 (o cron repetiria todo 19/12)
+        if: github.event_name == 'schedule'
+        run: '[ "$(date -u +%Y)" = 2026 ] || { echo "::error::Agendamento vencido: apague este workflow"; exit 1; }'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ inputs.ref || 'claude/beta-1.4.0' }}
+          ssh-key: ${{ secrets.YORU_SOURCE_DEPLOY_KEY }}
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$' || { echo "::error::$V não é beta"; exit 1; }
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::A release v$V já existe; suba a versão no package.json da beta antes"; exit 1
+          fi
+          # commit exato: o APK e a release saem do mesmo código mesmo que a branch ande no meio
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "versao=$V" >> "$GITHUB_OUTPUT"
+          P=false
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "${{ inputs.publicar }}" = true ]; then P=true; fi
+          echo "publicar=$P" >> "$GITHUB_OUTPUT"
+          echo "Versão $V, commit $(git rev-parse --short HEAD), publicar=$P"
+
+  apk:
+    needs: verificar
+    uses: ./.github/workflows/android-tauri.yml
+    with:
+      versao: ${{ needs.verificar.outputs.versao }}
+      ref: ${{ needs.verificar.outputs.ref }}
+    secrets: inherit
+
+  publicar:
+    needs: [verificar, apk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # só este job escreve no repositório (release + índice), com o token do próprio Actions
+    permissions:
+      contents: write
+    env:
+      VERSAO: ${{ needs.verificar.outputs.versao }}
+      PUBLICAR: ${{ needs.verificar.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: android
+          path: artefatos
+      - name: Índice da beta (só o campo android)
+        run: |
+          APK="artefatos/Yoru-$VERSAO.apk"
+          test -f "$APK"
+          cat > notas.md <<'EOF'
+          Yoru novo no celular (beta)
+          - O app do celular foi refeito por dentro, numa base mais leve e mais eficiente.
+          - A sua conta e o seu nome vêm junto se você abriu a 1.3.5 antes. Se não abriu, entre com a sua chave de acesso.
+          - Só para Android e só para quem está no canal beta. O desktop continua como está.
+          EOF
+          # endereço ANTIGO de propósito, como no lancamento.yml (o GitHub redireciona; a 1.2.0+ aceita os dois)
+          node -e '
+            const fs=require("fs"),crypto=require("crypto");const [v,apk]=process.argv.slice(1);
+            const f="latest/beta.json";const idx=JSON.parse(fs.readFileSync(f,"utf8"));
+            const m=/^(\d+)\.(\d+)\.(\d+)-beta\.(\d+)$/.exec(v);const code=m[1]*1e6+m[2]*1e4+m[3]*100+Number(m[4]);
+            const buf=fs.readFileSync(apk);
+            if(idx.android&&idx.android.versionCode>=code) throw new Error("o índice já tem um APK igual ou mais novo");
+            idx.android={version:v,versionCode:code,
+              url:`https://github.com/EmannuelVitor/Yoru-releases/releases/download/v${v}/Yoru-${v}.apk`,
+              size:buf.length,sha256:crypto.createHash("sha256").update(buf).digest("hex")};
+            idx.notes=fs.readFileSync("notas.md","utf8").trim();idx.date=new Date().toISOString().slice(0,10);
+            fs.writeFileSync(f,JSON.stringify(idx,null,2)+"\n");' "$VERSAO" "$APK"
+          git diff latest/beta.json
+      - name: Release e índice
+        if: env.PUBLICAR == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSAO" "artefatos/Yoru-$VERSAO.apk" --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Yoru $VERSAO" --notes-file notas.md --prerelease
+          git config user.name "Yoru Lançamento"
+          git config user.email "yoru-lancamento@users.noreply.github.com"
+          git add latest/beta.json
+          git commit -m "Yoru $VERSAO (celular)"
+          git push
+      - name: Ensaio
+        if: env.PUBLICAR != 'true'
+        run: echo 'Ensaio, nada foi publicado. O índice acima é o que sairia.'

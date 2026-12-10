@@ -3,6 +3,15 @@
 # Disparo manual: versao = a do package.json no ref (ex.: 1.4.0-beta.2); ref = claude/beta-1.4.0.
 name: APK Tauri (assinado, sem publicar)
 on:
+  # também chamado pelo beta-celular-tauri.yml (beta do app novo, agendada)
+  workflow_call:
+    inputs:
+      versao:
+        required: true
+        type: string
+      ref:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       versao:
