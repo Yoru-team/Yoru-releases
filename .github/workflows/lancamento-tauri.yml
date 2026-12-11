@@ -27,6 +27,10 @@ on:
         description: 'Publicar de verdade (desmarcado = ensaio, nada sai)'
         type: boolean
         default: false
+      celular:
+        description: 'Incluir o APK (desmarcado = só o Windows; o celular sai pelo "Beta do celular (Tauri)")'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -164,6 +168,7 @@ jobs:
 
   android:
     needs: verificar
+    if: inputs.celular
     uses: ./.github/workflows/android-tauri.yml
     with:
       versao: ${{ inputs.versao }}
@@ -172,6 +177,8 @@ jobs:
 
   publicar:
     needs: [verificar, windows, android]
+    # com "celular" desmarcado o job android é pulado (skipped), e o Windows sozinho basta
+    if: ${{ !cancelled() && needs.verificar.result == 'success' && needs.windows.result == 'success' && (needs.android.result == 'success' || needs.android.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # só este job escreve no repositório (release + índice), com o token do próprio Actions
