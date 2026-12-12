@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.4",
+  "version": "1.4.0-beta.5",
   "channel": "beta",
   "date": "2026-12-12",
-  "notes": "Conexão pela nuvem e sala de voz\n- Atualizações sem assistente: A partir desta versão, o Yoru se atualiza por cima da versão atual: sem desinstalar, sem tela de instalação e \n- Seus amigos voltam a te ver online: Quem tem foto ou faixa no perfil não conseguia avisar que estava online pela nuvem, e a conexão com a 1.3.5 \n- Quem está na sala de voz aparece: A sala de voz do grupo agora mostra quem está dentro, inclusive membros que ainda não são seus amigos.",
+  "notes": "Conexão e sala de voz mais firmes\n- Avisos que se perdiam agora chegam: Quando a conexão direta com um amigo para de responder, o Yoru percebe em poucos segundos, tenta de novo e usa a \n- Menos envios ao servidor e aviso certo nos grupos: O app manda bem menos coisas pela nuvem, para não bater no limite. E quem não é admin vê que falta permissão, ",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.4\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.4.exe\",\"size\":15290697,\"sha256\":\"9a8a0807d5ee7187e1212b9e9cf65b622a4326a45b0def63c908537e9de5dd9b\",\"notes\":\"Conexão pela nuvem e sala de voz\",\"createdAt\":1797049708082,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "1R4A3vm3zvcfqZOccNBbcf7xOfLtbl8xZX10GD4rGuVeZL7kP/YnrFV5My83oeJ1GAa81A+edz/nYxlOAuMRDw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.5\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.5.exe\",\"size\":15291190,\"sha256\":\"1c3b4a3b8f65b523f3f5fb0199a95a7e62e239e1e93936d37e16d1b341cd8615\",\"notes\":\"Conexão e sala de voz mais firmes\",\"createdAt\":1797111446705,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "5pwVnk34WLJ+hO6Tpcb9/uZvXt/ayQtHiwKwQobE6XmRqCi8MucPzerHHyyDumE1azRKWlnXnOhxhOMjfhJYAA=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.4/Yoru-Setup-1.4.0-beta.4.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.5/Yoru-Setup-1.4.0-beta.5.exe"
     }
   },
   "web": {
