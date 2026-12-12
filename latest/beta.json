@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.2",
+  "version": "1.4.0-beta.3",
   "channel": "beta",
-  "date": "2026-12-11",
-  "notes": "Janela flutuante, sobreposição e avisos com imagem e áudio\n- Janela flutuante da chamada: Veja as câmeras e as telas da chamada numa janelinha que fica por cima dos outros apps, com botões de microfone, \n- Sobreposição da chamada: Com Ctrl+Alt+O, um cartão por cima dos outros apps mostra quem está na chamada, quem está falando e quem está com \n- Avisos da Yoru com imagem, GIF e áudio: Os avisos e os agradecimentos da Yoru continuam, e agora podem trazer imagens, GIFs e áudios.\n- Mais tags de relacionamento: Rivais, Namorados, Casados, Amantes e Inimigos se juntam a Melhor amizade, Família, Parceria, Irmandade e Colega. \n- Histórico grande e envios em fila: Com o app instalado, 500 mensagens para um amigo desligado e histórico de mais de 2 mil mensagens funcionam sem travar, ",
+  "date": "2026-12-12",
+  "notes": "Ligar para quem está na 1.3.5 ficou mais firme\n- Ligações para a versão antiga: Quando você ligava para alguém na 1.3.5 que estava longe, a ligação podia cair como \"não atendeu\" antes de ",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.2\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.2.exe\",\"size\":15257083,\"sha256\":\"1e1aafa9d1f30b341a554cd75e58fb6a2ab24b523b015f44d101ec912e6122da\",\"notes\":\"Janela flutuante, sobreposição e avisos com imagem e áudio\",\"createdAt\":1797023875982,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "U+Im3ChbqM/45G2moyPx2B1sS9pyusSJg7I07wWqSuyakaZ6FigbgW/e6mva5EhEsIX7pdKOj75iXA8aQrAoBw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.3\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.3.exe\",\"size\":15253784,\"sha256\":\"af9a752b2320d4d25029596bf9cc01e161a5f078a55df2be76dac9a675807a39\",\"notes\":\"Ligar para quem está na 1.3.5 ficou mais firme\",\"createdAt\":1797040577538,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "RM8BY7ayb9HjxTi97ZedWaTY6sj1TBKRjgDbyx9ErYVa8+qV0Z3hd+KUR/Dwkkr8jNM7a56DNOgbZW+kPvkfBQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.2/Yoru-Setup-1.4.0-beta.2.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.3/Yoru-Setup-1.4.0-beta.3.exe"
     }
   },
   "web": {
