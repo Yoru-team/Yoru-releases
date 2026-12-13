@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.6",
+  "version": "1.4.0-beta.7",
   "channel": "beta",
-  "date": "2026-12-12",
-  "notes": "Imagens de grupo voltam a chegar\n- Imagens nos grupos: Imagens mandadas em grupo, inclusive por quem ainda usa a 1.3.5, não ficam mais presas em \"Não foi possível ",
+  "date": "2026-12-13",
+  "notes": "Amigos aparecem mais rápido\n- Busca de várias pessoas ao mesmo tempo: O Yoru agora procura vários amigos de uma vez, sem travar o resto do app enquanto procura.\n- Sala de voz sem pessoas repetidas: Quando a conexão de alguém cai e volta, a pessoa não aparece mais duas ou mais vezes na sala.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.6\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.6.exe\",\"size\":15305512,\"sha256\":\"19d58975220200b97743cc9fb51f69eeb710a6d81c695e6e2864d509b7720ab0\",\"notes\":\"Imagens de grupo voltam a chegar\",\"createdAt\":1797119046952,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "nI6nTsNRkr8O8X8AVdbw0GgaKa6pRSLCelQsD0dujuZhBQQxQ5PNuOgTaRRdz33r/JVCHBRZm7EWqqAIfMBjBA=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.7\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.7.exe\",\"size\":15322879,\"sha256\":\"060af7d12f237daee0ff9f4eb965e1bbf8616c9821264c788435bc0ab39d4d7d\",\"notes\":\"Amigos aparecem mais rápido\",\"createdAt\":1797127901116,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "HebDQZb7XWqiRqBVJKEwhgCFKsRYQU9elXELloEIMKYfK1h8sAVER5f3r2g4xf8GUqMiFFcb33zV6n9URctpDQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.6/Yoru-Setup-1.4.0-beta.6.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.7/Yoru-Setup-1.4.0-beta.7.exe"
     }
   },
   "web": {
