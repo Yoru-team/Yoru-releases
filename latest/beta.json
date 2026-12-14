@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.8",
+  "version": "1.4.0-beta.9",
   "channel": "beta",
   "date": "2026-12-14",
-  "notes": "Fim da tela preta\n- Clicar num membro do grupo não apaga mais a tela: Ao clicar nos membros de um grupo, o Yoru podia ficar todo preto. Isso foi corrigido, e se alguma tela quebrar agora aparece um aviso com o botão \"Recarregar\".\n- Menos mensagens presas na nuvem: Avisos vindos da 1.3.5 não seguram mais as outras mensagens, e um limite de envio para uma pessoa não para mais os envios para todo mundo.",
+  "notes": "Sobreposição automática na chamada\n- O cartão da chamada abre sozinho: Ao entrar numa chamada, um cartão por cima dos outros apps mostra quem está nela e quem está falando. Dá para desligar em Configurações, na aba Sistema, e Ctrl+Alt+O continua mostrando ou escondendo.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.8\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.8.exe\",\"size\":15324795,\"sha256\":\"aa84d825aa342d1104fe607e3398870845b0b7d87ce365baa8cdb140c3049e13\",\"notes\":\"Fim da tela preta\",\"createdAt\":1797216016375,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "WRTlP6zIk+/e6RbTAshQWOkj+XZeLA3OewIUbk2w3UjXm7Mndv0GORy+8asyTEWNvgIXbpy+bkxj/K1NmmcnAw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.9\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.9.exe\",\"size\":15343251,\"sha256\":\"334077d522feb81387710be16ccbe5eba578079e935ccfd6d6fb7c361363d519\",\"notes\":\"Sobreposição automática na chamada\",\"createdAt\":1797218992006,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "qDdM34NoOD307FtY58uxx3zQxy2nHoqdTvJZ1cFeru+8AFAMJkEGYG0XfcQ0nTsglgDgq7iTVe3u9tIbDl95BQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.8/Yoru-Setup-1.4.0-beta.8.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.9/Yoru-Setup-1.4.0-beta.9.exe"
     }
   },
   "web": {
