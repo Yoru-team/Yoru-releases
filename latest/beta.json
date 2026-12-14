@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.7",
+  "version": "1.4.0-beta.8",
   "channel": "beta",
-  "date": "2026-12-13",
-  "notes": "Amigos aparecem mais rápido\n- Busca de várias pessoas ao mesmo tempo: O Yoru agora procura vários amigos de uma vez, sem travar o resto do app enquanto procura.\n- Sala de voz sem pessoas repetidas: Quando a conexão de alguém cai e volta, a pessoa não aparece mais duas ou mais vezes na sala.",
+  "date": "2026-12-14",
+  "notes": "Fim da tela preta\n- Clicar num membro do grupo não apaga mais a tela: Ao clicar nos membros de um grupo, o Yoru podia ficar todo preto. Isso foi corrigido, e se alguma tela quebrar agora aparece um aviso com o botão \"Recarregar\".\n- Menos mensagens presas na nuvem: Avisos vindos da 1.3.5 não seguram mais as outras mensagens, e um limite de envio para uma pessoa não para mais os envios para todo mundo.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.7\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.7.exe\",\"size\":15322879,\"sha256\":\"060af7d12f237daee0ff9f4eb965e1bbf8616c9821264c788435bc0ab39d4d7d\",\"notes\":\"Amigos aparecem mais rápido\",\"createdAt\":1797127901116,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "HebDQZb7XWqiRqBVJKEwhgCFKsRYQU9elXELloEIMKYfK1h8sAVER5f3r2g4xf8GUqMiFFcb33zV6n9URctpDQ=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.8\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.8.exe\",\"size\":15324795,\"sha256\":\"aa84d825aa342d1104fe607e3398870845b0b7d87ce365baa8cdb140c3049e13\",\"notes\":\"Fim da tela preta\",\"createdAt\":1797216016375,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "WRTlP6zIk+/e6RbTAshQWOkj+XZeLA3OewIUbk2w3UjXm7Mndv0GORy+8asyTEWNvgIXbpy+bkxj/K1NmmcnAw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.7/Yoru-Setup-1.4.0-beta.7.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.8/Yoru-Setup-1.4.0-beta.8.exe"
     }
   },
   "web": {
