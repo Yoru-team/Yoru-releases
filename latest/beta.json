@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.9",
+  "version": "1.4.0-beta.10",
   "channel": "beta",
-  "date": "2026-12-14",
-  "notes": "Sobreposição automática na chamada\n- O cartão da chamada abre sozinho: Ao entrar numa chamada, um cartão por cima dos outros apps mostra quem está nela e quem está falando. Dá para desligar em Configurações, na aba Sistema, e Ctrl+Alt+O continua mostrando ou escondendo.",
+  "date": "2026-12-16",
+  "notes": "Melhor com quem ainda está na 1.3.5\n- Quem está na chamada: Você e as pessoas na 1.3.5 voltam a se ver na sala de voz, inclusive quando a conexão passa pela nuvem.\n- Quem está online no servidor: Membros do mesmo servidor aparecem online mesmo sem ser seus amigos.\n- Sobreposição nas chamadas: A sobreposição abre sozinha quando você entra numa chamada. Dá para desligar nas Configurações.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.9\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.9.exe\",\"size\":15343251,\"sha256\":\"334077d522feb81387710be16ccbe5eba578079e935ccfd6d6fb7c361363d519\",\"notes\":\"Sobreposição automática na chamada\",\"createdAt\":1797218992006,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "qDdM34NoOD307FtY58uxx3zQxy2nHoqdTvJZ1cFeru+8AFAMJkEGYG0XfcQ0nTsglgDgq7iTVe3u9tIbDl95BQ=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.10\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.10.exe\",\"size\":15319980,\"sha256\":\"0022abc4bf238fc683a280b2582426230e32454f3539e74f0eb030dc572a5e4d\",\"notes\":\"Melhor com quem ainda está na 1.3.5\",\"createdAt\":1797464767276,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "t4+lpupkeBDs70F8KLDXd5N9QvOe/jUGldx8+1vz3wQLmd5Js+eZI+FlaA1VN5AKzXecamm5EIGOjo9Z/YMUDw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.9/Yoru-Setup-1.4.0-beta.9.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.10/Yoru-Setup-1.4.0-beta.10.exe"
     }
   },
   "web": {
