@@ -1,8 +1,8 @@
 {
   "version": "1.4.0-beta.10",
   "channel": "beta",
-  "date": "2026-12-16",
-  "notes": "Melhor com quem ainda está na 1.3.5\n- Quem está na chamada: Você e as pessoas na 1.3.5 voltam a se ver na sala de voz, inclusive quando a conexão passa pela nuvem.\n- Quem está online no servidor: Membros do mesmo servidor aparecem online mesmo sem ser seus amigos.\n- Sobreposição nas chamadas: A sobreposição abre sozinha quando você entra numa chamada. Dá para desligar nas Configurações.",
+  "date": "2026-12-19",
+  "notes": "Yoru novo no celular (beta)\n- O app do celular foi refeito por dentro, numa base mais leve e mais eficiente.\n- A sua conta e o seu nome vêm junto se você abriu a 1.3.5 antes. Se não abriu, entre com a sua chave de acesso.\n- Só para Android e só para quem está no canal beta. O desktop continua como está.",
   "platforms": {
     "win32-x64": {
       "update": {
@@ -14,5 +14,12 @@
   },
   "web": {
     "url": "https://beta.yoruapp.com.br"
+  },
+  "android": {
+    "version": "1.4.0-beta.11",
+    "versionCode": 1040011,
+    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.11/Yoru-1.4.0-beta.11.apk",
+    "size": 40750590,
+    "sha256": "c7a8d3c24c3ddf206822ad2b1e94de21163a4f3053edcc96a1ecfdf4004ef8dc"
   }
 }
