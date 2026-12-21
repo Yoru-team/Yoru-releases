@@ -252,6 +252,11 @@ jobs:
           # A 1.2.0+ aceita os dois; troque para "$GITHUB_REPOSITORY" quando quase todos estiverem na 1.2.0+.
           node fonte/scripts/release-index.mjs --dir artefatos --out downloads/latest --tag "$TAG" \
             --repo EmannuelVitor/Yoru-releases --notes-out notas.md
+      # sem APK novo: o índice continua apontando para o da versão anterior
+      - name: Manter o Android do índice anterior
+        run: |
+          cd downloads
+          node -e 'const fs=require("fs"),{execSync}=require("child_process");const f="latest/stable.json";const old=JSON.parse(execSync("git show HEAD:"+f));const now=JSON.parse(fs.readFileSync(f));if(!old.android)process.exit(1);now.android=old.android;fs.writeFileSync(f,JSON.stringify(now,null,2)+"\n");console.log("android mantido:",now.android.version)'
       - name: Release com os instaladores
         env:
           GH_TOKEN: ${{ github.token }}
