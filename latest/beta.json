@@ -1,25 +1,18 @@
 {
-  "version": "1.4.0-beta.10",
+  "version": "1.4.0-beta.12",
   "channel": "beta",
-  "date": "2026-12-19",
-  "notes": "Yoru novo no celular (beta)\n- O app do celular foi refeito por dentro, numa base mais leve e mais eficiente.\n- A sua conta e o seu nome vêm junto se você abriu a 1.3.5 antes. Se não abriu, entre com a sua chave de acesso.\n- Só para Android e só para quem está no canal beta. O desktop continua como está.",
+  "date": "2026-12-21",
+  "notes": "Menos recusas do servidor e chamadas mais firmes\n- Espera maior quando o servidor recusa: Quando o servidor recusa uma mensagem por limite, o Yoru espera 1, 2, 5, 15 e depois 30 minutos antes de tentar de novo, só com essa pessoa. As outras conversas seguem normais, e a espera continua valendo se você fechar e abrir o app.\n- Chamadas começam com mais caminhos: Toda chamada passa a usar mais servidores de conexão desde o início, o que ajuda quando você e a outra pessoa estão em redes diferentes.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.10\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.10.exe\",\"size\":15319980,\"sha256\":\"0022abc4bf238fc683a280b2582426230e32454f3539e74f0eb030dc572a5e4d\",\"notes\":\"Melhor com quem ainda está na 1.3.5\",\"createdAt\":1797464767276,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "t4+lpupkeBDs70F8KLDXd5N9QvOe/jUGldx8+1vz3wQLmd5Js+eZI+FlaA1VN5AKzXecamm5EIGOjo9Z/YMUDw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.12\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.12.exe\",\"size\":15360232,\"sha256\":\"1cbafc819d84f87a2679dcc6209d0862694029ad684b53f7c563e552d8aa1770\",\"notes\":\"Menos recusas do servidor e chamadas mais firmes\",\"createdAt\":1797887256049,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "672yqjQyp+jumNi2RmfvaAWqQpVK+lriZeOOiivtXDVfbeHmjKZ9sCO9ufkRHonwLnpZfLjUCNsCv9lK6jGTDA=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.10/Yoru-Setup-1.4.0-beta.10.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.12/Yoru-Setup-1.4.0-beta.12.exe"
     }
   },
   "web": {
     "url": "https://beta.yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0-beta.11",
-    "versionCode": 1040011,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.11/Yoru-1.4.0-beta.11.apk",
-    "size": 40750590,
-    "sha256": "c7a8d3c24c3ddf206822ad2b1e94de21163a4f3053edcc96a1ecfdf4004ef8dc"
   }
 }
