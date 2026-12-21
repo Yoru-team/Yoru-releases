@@ -27,6 +27,10 @@ on:
         required: true
         default: main
         type: string
+      publicar:
+        description: 'false = ensaio: compila e assina, sem criar release nem mexer no índice'
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -168,7 +172,9 @@ jobs:
             dist/*.AppImage
             dist/*.update.json
 
+  # só computador: o APK (do Erick) e o site ficam de fora
   android:
+    if: false
     needs: verificar
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -215,7 +221,8 @@ jobs:
           path: dist-android/*.apk
 
   publicar:
-    needs: [verificar, desktop, android]
+    needs: [verificar, desktop]
+    if: ${{ inputs.publicar }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # só este job escreve no repositório (release + índice), com o token do próprio Actions
@@ -264,7 +271,7 @@ jobs:
 
   site:
     needs: [verificar, publicar]
-    if: needs.verificar.outputs.site == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
