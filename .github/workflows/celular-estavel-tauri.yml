@@ -1,0 +1,169 @@
+# APK ESTÁVEL do app novo (Tauri) para uma versão que JÁ saiu no Windows (lancamento-tauri.yml com "celular" desmarcado).
+# Compila o APK assinado (android-tauri.yml), anexa na release vX.Y.Z e põe o bloco `android` no latest/stable.json.
+# Nada mais do índice muda. publicar desmarcado = ensaio.
+# `restaurar_android_de` é o outro modo: o lançamento só do Windows regrava o stable.json SEM o bloco `android`, e os
+# celulares em 1.3.4 ou menos precisam dele para passar pela 1.3.5. Hash do commit que tem o bloco certo (ex.: d21919b).
+# Se a publicação falhar no meio, use "Re-run failed jobs" (reaproveita o MESMO APK, guardado por 3 dias). Passados os 3
+# dias com o APK já na release: apague esse arquivo da release à mão e rode de novo.
+name: APK estável (Tauri)
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão já lançada no Windows (ex.: 1.4.0)'
+        type: string
+      ref:
+        description: 'Branch, tag ou commit do Yoru-team/Yoru (obrigatório, o mesmo código do Windows)'
+        type: string
+      publicar:
+        description: 'Publicar de verdade (desmarcado = ensaio, nada sai)'
+        type: boolean
+        default: false
+      restaurar_android_de:
+        description: 'Só restaurar o bloco android: hash do commit do stable.json (deixe versão e ref vazios)'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: lancamento
+  cancel-in-progress: false
+env:
+  SOURCE_REPO: Yoru-team/Yoru
+jobs:
+  restaurar:
+    if: inputs.restaurar_android_de != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      DE: ${{ inputs.restaurar_android_de }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Devolver o bloco android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$DE" | grep -Eq '^[0-9a-f]{7,40}$' || { echo "::error::Informe o hash do commit"; exit 1; }
+          # só vale o que já esteve na main
+          git merge-base --is-ancestor "$DE" HEAD || { echo "::error::$DE não está na main"; exit 1; }
+          git show "$DE:latest/stable.json" > "$RUNNER_TEMP/antigo.json"
+          node scripts/android-indice.mjs restaurar "$RUNNER_TEMP/antigo.json"
+          git diff latest/stable.json
+          # o APK apontado ainda existe na release e é o mesmo?
+          V=$(node -p "require('$RUNNER_TEMP/antigo.json').android.version")
+          SHA=$(node -p "require('$RUNNER_TEMP/antigo.json').android.sha256")
+          gh release download "v$V" --repo "$GITHUB_REPOSITORY" --pattern "Yoru-$V.apk" --dir "$RUNNER_TEMP/conferir"
+          echo "$SHA  $RUNNER_TEMP/conferir/Yoru-$V.apk" | sha256sum -c -
+      - name: Publicar o índice
+        if: inputs.publicar
+        run: |
+          if git diff --quiet; then echo 'O bloco já está lá; nada a fazer.'; exit 0; fi
+          git config user.name "Yoru Lançamento"
+          git config user.email "yoru-lancamento@users.noreply.github.com"
+          git add latest/stable.json
+          git commit -m "Devolve o APK anterior ao índice estável"
+          git push
+      - name: Ensaio
+        if: ${{ !inputs.publicar }}
+        run: echo 'Ensaio, nada foi publicado. O índice acima é o que sairia.'
+
+  verificar:
+    if: inputs.restaurar_android_de == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.commit.outputs.sha }}
+    env:
+      VERSAO: ${{ inputs.versao }}
+      REF: ${{ inputs.ref }}
+    steps:
+      - name: Versão e ref preenchidos
+        run: |
+          echo "$VERSAO" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Versão estável inválida: '$VERSAO'"; exit 1; }
+          [ -n "$REF" ] || { echo "::error::Informe o ref do código"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          path: downloads
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.YORU_SOURCE_DEPLOY_KEY }}
+          path: fonte
+      - name: A versão já saiu no Windows e ainda está sem APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./fonte/package.json').version")
+          [ "$V" = "$VERSAO" ] || { echo "::error::O package.json está na versão $V, não $VERSAO."; exit 1; }
+          R=$(gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets) \
+            || { echo "::error::A release v$VERSAO não existe; lance o Windows primeiro"; exit 1; }
+          echo "$R" | jq -e '(.isDraft or .isPrerelease) | not' >/dev/null || { echo "::error::v$VERSAO é rascunho ou pré-lançamento"; exit 1; }
+          echo "$R" | jq -e --arg n "Yoru-$VERSAO.apk" 'all(.assets[]; .name != $n)' >/dev/null \
+            || { echo "::error::A release já tem o APK. Se a execução anterior falhou, use 'Re-run failed jobs' nela."; exit 1; }
+          I=$(node -p "require('./downloads/latest/stable.json').version")
+          [ "$I" = "$VERSAO" ] || { echo "::error::latest/stable.json está na $I, não na $VERSAO"; exit 1; }
+      # o APK sai exatamente deste commit, mesmo que o branch ande no meio
+      - id: commit
+        run: echo "sha=$(git -C fonte rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  apk:
+    needs: verificar
+    uses: ./.github/workflows/android-tauri.yml
+    with:
+      versao: ${{ inputs.versao }}
+      ref: ${{ needs.verificar.outputs.commit }}
+    secrets: inherit
+
+  publicar:
+    needs: [verificar, apk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      VERSAO: ${{ inputs.versao }}
+    steps:
+      # main (e não o commit do disparo): um "Re-run" precisa ver o índice de agora
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: android
+          path: ${{ runner.temp }}/artefatos
+      - name: Índice estável (só o campo android)
+        run: |
+          node scripts/android-indice.mjs apk "$VERSAO" "$RUNNER_TEMP/artefatos/Yoru-$VERSAO.apk"
+          git diff latest/stable.json
+      - name: APK na release
+        if: inputs.publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="$RUNNER_TEMP/artefatos/Yoru-$VERSAO.apk"
+          R=$(gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets)
+          # a release pode ter mudado durante a compilação ou entre uma tentativa e outra
+          echo "$R" | jq -e '(.isDraft or .isPrerelease) | not' >/dev/null || { echo "::error::v$VERSAO virou rascunho ou pré-lançamento"; exit 1; }
+          TEM=$(echo "$R" | jq --arg n "Yoru-$VERSAO.apk" 'any(.assets[]; .name == $n)')
+          # já enviado numa tentativa anterior: não sobrescreve, só confere abaixo
+          [ "$TEM" = true ] || gh release upload "v$VERSAO" "$APK" --repo "$GITHUB_REPOSITORY"
+          gh release download "v$VERSAO" --repo "$GITHUB_REPOSITORY" --pattern "Yoru-$VERSAO.apk" --dir "$RUNNER_TEMP/conferir"
+          cmp "$APK" "$RUNNER_TEMP/conferir/Yoru-$VERSAO.apk" \
+            || { echo "::error::A release tem um APK diferente deste; o índice não foi mexido"; exit 1; }
+      - name: Publicar o índice (os celulares passam a ver a versão nova)
+        if: inputs.publicar
+        run: |
+          git config user.name "Yoru Lançamento"
+          git config user.email "yoru-lancamento@users.noreply.github.com"
+          git add latest/stable.json
+          git commit -m "Yoru $VERSAO (celular)"
+          git push
+      - name: Ensaio
+        if: ${{ !inputs.publicar }}
+        run: echo 'Ensaio, nada foi publicado. O índice acima é o que sairia.'
