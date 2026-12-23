@@ -1,15 +1,15 @@
 {
-  "version": "1.4.0-beta.12",
+  "version": "1.4.0-beta.13",
   "channel": "beta",
-  "date": "2026-12-21",
-  "notes": "Menos recusas do servidor e chamadas mais firmes\n- Espera maior quando o servidor recusa: Quando o servidor recusa uma mensagem por limite, o Yoru espera 1, 2, 5, 15 e depois 30 minutos antes de tentar de novo, só com essa pessoa. As outras conversas seguem normais, e a espera continua valendo se você fechar e abrir o app.\n- Chamadas começam com mais caminhos: Toda chamada passa a usar mais servidores de conexão desde o início, o que ajuda quando você e a outra pessoa estão em redes diferentes.",
+  "date": "2026-12-23",
+  "notes": "Mais estabilidade e privacidade\n- Conexões que voltam sozinhas: Amigos e grupos se reconectam melhor depois de uma queda, também durante chamadas. Fotos e arquivos grandes deixam de ser recusados com a nuvem ligada.\n- Mensagens que não se perdem: Apagar, editar e reagir esperam a foto anterior chegar, e um anexo que não pode mais subir deixa de segurar as próximas mensagens.\n- Grupos e chamadas: Quem é expulso sai da chamada em andamento, administradores conseguem remover quem tem cargo e o criador não sai deixando o grupo sem dono.\n- Privacidade: Quem você bloqueou não consegue mais abrir uma conexão direta com você, e desconhecidos não ocupam as vagas dos seus amigos.\n- Recuperação de falhas: Um histórico danificado volta pela cópia anterior, a busca por atualização funciona mesmo quando o app não abre por completo e o registro de erros fica no seu computador.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.12\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.12.exe\",\"size\":15360232,\"sha256\":\"1cbafc819d84f87a2679dcc6209d0862694029ad684b53f7c563e552d8aa1770\",\"notes\":\"Menos recusas do servidor e chamadas mais firmes\",\"createdAt\":1797887256049,\"channel\":\"beta\",\"engine\":\"tauri\"}",
-        "signature": "672yqjQyp+jumNi2RmfvaAWqQpVK+lriZeOOiivtXDVfbeHmjKZ9sCO9ufkRHonwLnpZfLjUCNsCv9lK6jGTDA=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0-beta.13\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0-beta.13.exe\",\"size\":15411186,\"sha256\":\"e19791294764ffc08a8a3231ef31c4f9a56aa97c44f80d295d4798a6e060c51a\",\"notes\":\"Mais estabilidade e privacidade\",\"createdAt\":1797990819324,\"channel\":\"beta\",\"engine\":\"tauri\"}",
+        "signature": "qk8ulcm2BYOadaQzsyk2NQjCQotvQ0Jw18xGaoeep5wF4enVkyVoATPLNluBkmvg2Ed3NBBpxaKFKh8I5JiUCw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.12/Yoru-Setup-1.4.0-beta.12.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0-beta.13/Yoru-Setup-1.4.0-beta.13.exe"
     }
   },
   "web": {
