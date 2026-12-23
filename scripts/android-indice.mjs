@@ -26,7 +26,8 @@ export function porApk(idx, versao, apk) {
 
 export function restaurar(idx, antigo) {
   const a = antigo.android
-  if (!a?.url?.startsWith(DOWNLOADS) || !/^[0-9a-f]{64}$/.test(a.sha256) || !Number.isInteger(a.versionCode)) {
+  // a URL tem de ser a do arquivo que o workflow confere (release da própria versão)
+  if (a?.url !== `${DOWNLOADS}v${a?.version}/Yoru-${a?.version}.apk` || !/^[0-9a-f]{64}$/.test(a.sha256) || !Number.isInteger(a.versionCode)) {
     throw new Error('o commit indicado não tem um bloco android válido')
   }
   if (!idx.android) return { ...idx, android: a }

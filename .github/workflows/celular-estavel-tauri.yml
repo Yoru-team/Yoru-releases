@@ -147,8 +147,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           APK="$RUNNER_TEMP/artefatos/Yoru-$VERSAO.apk"
-          TEM=$(gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" --json assets \
-            | jq --arg n "Yoru-$VERSAO.apk" 'any(.assets[]; .name == $n)')
+          R=$(gh release view "v$VERSAO" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets)
+          # a release pode ter mudado durante a compilação ou entre uma tentativa e outra
+          echo "$R" | jq -e '(.isDraft or .isPrerelease) | not' >/dev/null || { echo "::error::v$VERSAO virou rascunho ou pré-lançamento"; exit 1; }
+          TEM=$(echo "$R" | jq --arg n "Yoru-$VERSAO.apk" 'any(.assets[]; .name == $n)')
           # já enviado numa tentativa anterior: não sobrescreve, só confere abaixo
           [ "$TEM" = true ] || gh release upload "v$VERSAO" "$APK" --repo "$GITHUB_REPOSITORY"
           gh release download "v$VERSAO" --repo "$GITHUB_REPOSITORY" --pattern "Yoru-$VERSAO.apk" --dir "$RUNNER_TEMP/conferir"

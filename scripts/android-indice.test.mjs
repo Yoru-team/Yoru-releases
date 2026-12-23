@@ -31,4 +31,5 @@ test('restaura o bloco apagado, sem passar por cima de outro', () => {
   assert.equal(restaurar(volta, { android: velho }), volta)
   assert.throws(() => restaurar(porApk(soWindows, '1.4.0', Buffer.from('apk')), { android: velho }), /não vou trocar/)
   assert.throws(() => restaurar(soWindows, {}), /válido/)
+  assert.throws(() => restaurar(soWindows, { android: { ...velho, url: velho.url.replace('v1.3.5/', 'v1.0.0/') } }), /válido/)
 })
