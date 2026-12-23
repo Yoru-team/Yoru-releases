@@ -31,3 +31,7 @@ consultam). O código fica em outro repositório, privado.
 - `.github/workflows/lancamento.yml`: gera e publica as 5 edições. Lançar: **Actions → Lançamento → Run workflow**, com a
   versão (igual à do `package.json`) e o branch do código. O passo a passo dos segredos está em
   `docs/lancamento-automatico.md`, no repositório do código.
+- `.github/workflows/celular-estavel-tauri.yml` (**Actions → APK estável (Tauri)**): lança o APK de uma versão que já saiu só
+  no Windows. Rode primeiro com "publicar" desmarcado (ensaio), com `versao` e `ref`; conferiu, rode de novo com "publicar".
+- Depois de um lançamento só do Windows, o `stable.json` perde o bloco `android`. Para devolver: mesmo workflow, só o campo
+  `restaurar_android_de` com o commit que o tinha (`d21919b` = APK 1.3.5), ensaio e depois "publicar".
