@@ -232,7 +232,8 @@ jobs:
 
   site:
     needs: [verificar, publicar]
-    if: inputs.publicar && needs.verificar.outputs.cloudflare == 'true'
+    # sem o !cancelled(), o job android pulado (só Windows) pulava o site junto, e a 1.4.0 saiu com o site na 1.3.5
+    if: ${{ !cancelled() && needs.publicar.result == 'success' && inputs.publicar && needs.verificar.outputs.cloudflare == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
