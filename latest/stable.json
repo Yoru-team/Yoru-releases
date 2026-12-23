@@ -1,46 +1,18 @@
 {
-  "version": "1.3.6",
+  "version": "1.4.0",
   "channel": "stable",
-  "date": "2026-12-21",
-  "notes": "Menos tentativas repetidas na nuvem\n- Limite da nuvem sem insistência: Quando a nuvem recusa o envio para um amigo por excesso de mensagens pendentes, o Yoru agora espera um tempo crescente (de 1 a 30 minutos) antes de tentar de novo, em vez de tentar a cada 15 segundos. As mensagens ficam na fila, na ordem, e as conversas com os outros amigos seguem normais. A espera continua se você fechar e abrir o app.\n- Mensagem pendente não se repete: Uma mensagem que ainda não foi entregue deixou de ser enviada de novo pela nuvem a cada vez que você abria o app. Isso evita encher a caixa de quem está sem abrir o Yoru e ajuda a não bater no limite de envios.",
+  "date": "2026-12-23",
+  "notes": "O Yoru novo\n- Uma carta da Yoru: Ela escreveu para quem já estava por aqui, e a carta traz um mês de Constelação de presente. Cada conta resgata uma vez.\n- Mensagens com o Yoru fechado: Se você quiser, um processo oculto continua recebendo as mensagens que chegam pela nuvem depois que você fecha o app. Você não aparece online, e dá para desligar em Configurações, na aba Sistema.\n- Sobreposição nas chamadas: Ao entrar numa chamada, o nome e a foto de cada pessoa aparecem por cima dos outros apps, com destaque em quem fala. O mouse passa direto por ela, e Ctrl+Alt+O mostra ou esconde.\n- Amigos e chamadas mais firmes: Amigos e grupos se reconectam melhor depois de uma queda, e quem fecha o app deixa de aparecer online na hora para quem está conectado direto com ele.\n- Aviso de quem está fora: Quando a pessoa passa 3 dias sem abrir o Yoru, a conversa avisa. Sua mensagem fica na fila e sai quando ela voltar.\n- GIFs de volta: A busca de GIFs pela nuvem volta a mostrar as miniaturas.\n- Termo de uso: Na primeira abertura, o Yoru mostra o termo de uso e pergunta se deve iniciar junto com o PC e receber mensagens em segundo plano.",
   "platforms": {
-    "darwin-arm64": {
-      "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.6\",\"platform\":\"darwin-arm64\",\"fileName\":\"Yoru-1.3.6-arm64.dmg\",\"size\":135262352,\"sha256\":\"04fe7ee169c17617c48ae158f9d4b724df8d05e41f97a31871cd7c7ca633a148\",\"notes\":\"Menos tentativas repetidas na nuvem\",\"createdAt\":1797889905641}",
-        "signature": "4IfIb1R82qeEqpYbMriWM/sc8X98eqdMEmsqlPO1FAa3JPuoWpqi+erFRtTT/4MYneSTx1bu337gEGLv6HclAw=="
-      },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.6/Yoru-1.3.6-arm64.dmg"
-    },
-    "darwin-x64": {
-      "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.6\",\"platform\":\"darwin-x64\",\"fileName\":\"Yoru-1.3.6-x64.dmg\",\"size\":142102973,\"sha256\":\"04e3af74bb2ca948a3d3f13c4a88c07195b5c0ff05177dcf79e96d664d5cf8e6\",\"notes\":\"Menos tentativas repetidas na nuvem\",\"createdAt\":1797889905413}",
-        "signature": "b9U1HCpJR5e0EifhqArP1325keWWF8RpksElHVxJPnW3K8LFM9aFPajU4To9tbGmGiyLzalzrDsfMZkJYaiuBg=="
-      },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.6/Yoru-1.3.6-x64.dmg"
-    },
-    "linux-x64": {
-      "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.6\",\"platform\":\"linux-x64\",\"fileName\":\"Yoru-1.3.6.AppImage\",\"size\":141837127,\"sha256\":\"92f828e6e94d193991ddbc3e2de6b108f6002a3b1b579acacea8f78fbbcb4944\",\"notes\":\"Menos tentativas repetidas na nuvem\",\"createdAt\":1797889832484}",
-        "signature": "3MSjp2Wbwj8gRZi3iGUW4XotTnRbV0JgqC8rze+Q8lqYf9DMNrRU2VQEd7FXgVb3nbWcIZGC+W+rKmfC1NOxCg=="
-      },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.6/Yoru-1.3.6.AppImage"
-    },
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.3.6\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.3.6.exe\",\"size\":120084098,\"sha256\":\"cd904c841c7fc665680895828516cc66b7275508fbb9c9ddfe58c7cf57f78941\",\"notes\":\"Menos tentativas repetidas na nuvem\",\"createdAt\":1797889897742}",
-        "signature": "x5M8qPnriv78urFGIOuOUhadWeBqXbNxItWPu5VKLmQ4PNmBkDmHVv+Qt8gfnmZs0SGIyLtbxIv4whbGi7VtBw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0.exe\",\"size\":15454671,\"sha256\":\"8c6bb22f5e99ab0ded549cde752c46c364e8467f55c5e8cfd1464e92d321f10a\",\"notes\":\"O Yoru novo\",\"createdAt\":1798009329324,\"engine\":\"tauri\"}",
+        "signature": "YuPEhCT6D6NRa12eideUYyYKiQij1Ww7m1btoTSv1dpRfHzwU3RY96qWrk7eGDrfyJbfxQUsuCFbch+BwVzBCw=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.6/Yoru-Setup-1.3.6.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-Setup-1.4.0.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.3.5",
-    "versionCode": 1030599,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5.apk",
-    "size": 13980892,
-    "sha256": "725cd8260cc157c921915107860d89fbf5666d9a46e2e13cf93eb8f14111b632"
   }
 }
