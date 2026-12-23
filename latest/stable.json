@@ -1,25 +1,18 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "channel": "stable",
   "date": "2026-12-23",
-  "notes": "O Yoru novo\n- Uma carta da Yoru: Ela escreveu para quem já estava por aqui, e a carta traz um mês de Constelação de presente. Cada conta resgata uma vez.\n- Mensagens com o Yoru fechado: Se você quiser, um processo oculto continua recebendo as mensagens que chegam pela nuvem depois que você fecha o app. Você não aparece online, e dá para desligar em Configurações, na aba Sistema.\n- Sobreposição nas chamadas: Ao entrar numa chamada, o nome e a foto de cada pessoa aparecem por cima dos outros apps, com destaque em quem fala. O mouse passa direto por ela, e Ctrl+Alt+O mostra ou esconde.\n- Amigos e chamadas mais firmes: Amigos e grupos se reconectam melhor depois de uma queda, e quem fecha o app deixa de aparecer online na hora para quem está conectado direto com ele.\n- Aviso de quem está fora: Quando a pessoa passa 3 dias sem abrir o Yoru, a conversa avisa. Sua mensagem fica na fila e sai quando ela voltar.\n- GIFs de volta: A busca de GIFs pela nuvem volta a mostrar as miniaturas.\n- Termo de uso: Na primeira abertura, o Yoru mostra o termo de uso e pergunta se deve iniciar junto com o PC e receber mensagens em segundo plano.",
+  "notes": "O som voltou ao Compartilhar\n- Tela com som pelo botão Compartilhar: Marque \"Áudio do computador\" para mandar o som junto. Ao compartilhar uma janela, vai só o som daquele app.\n- Sobreposição mais fácil de ler: Cada nome ganhou um fundo leve. Em Configurações, na aba Sistema, dá para deixar mais forte ou tirar.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.0\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.0.exe\",\"size\":15454671,\"sha256\":\"8c6bb22f5e99ab0ded549cde752c46c364e8467f55c5e8cfd1464e92d321f10a\",\"notes\":\"O Yoru novo\",\"createdAt\":1798009329324,\"engine\":\"tauri\"}",
-        "signature": "YuPEhCT6D6NRa12eideUYyYKiQij1Ww7m1btoTSv1dpRfHzwU3RY96qWrk7eGDrfyJbfxQUsuCFbch+BwVzBCw=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.1\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.1.exe\",\"size\":15446893,\"sha256\":\"58d0e68fad42d44ddb7cbdfc3a76920ae37925ab5cdbfee365dd07bac84cb390\",\"notes\":\"O som voltou ao Compartilhar\",\"createdAt\":1798041301230,\"engine\":\"tauri\"}",
+        "signature": "EmOsSWlGaRACbOck8jDGDQM+wZcnslxcPawKj7NohkQmyXRxnHFIb4wl+Re45zajP1AKvLAjx3Cvy2VCcaFpDQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-Setup-1.4.0.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.1/Yoru-Setup-1.4.1.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0",
-    "versionCode": 1040099,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
-    "size": 41692066,
-    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
