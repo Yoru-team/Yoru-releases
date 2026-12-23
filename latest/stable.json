@@ -16,10 +16,10 @@
     "url": "https://yoruapp.com.br"
   },
   "android": {
-    "version": "1.3.5",
-    "versionCode": 1030599,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.3.5/Yoru-1.3.5.apk",
-    "size": 13980892,
-    "sha256": "725cd8260cc157c921915107860d89fbf5666d9a46e2e13cf93eb8f14111b632"
+    "version": "1.4.0",
+    "versionCode": 1040099,
+    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
+    "size": 41692066,
+    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
