@@ -1,25 +1,18 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "channel": "stable",
-  "date": "2026-12-23",
-  "notes": "O som voltou ao Compartilhar\n- Tela com som pelo botão Compartilhar: Marque \"Áudio do computador\" para mandar o som junto. Ao compartilhar uma janela, vai só o som daquele app.\n- Sobreposição mais fácil de ler: Cada nome ganhou um fundo leve. Em Configurações, na aba Sistema, dá para deixar mais forte ou tirar.",
+  "date": "2026-12-27",
+  "notes": "Conversas mais protegidas\n- Aviso quando o histórico volta pela cópia: Se o arquivo das conversas estragar ou sumir, o Yoru volta para a cópia anterior e agora avisa. O aviso fica até você fechar, e o arquivo estragado fica guardado.\n- \"Visto por último\" em dia: A data em que cada amigo esteve online pela última vez voltou a ser atualizada.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.1\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.1.exe\",\"size\":15446893,\"sha256\":\"58d0e68fad42d44ddb7cbdfc3a76920ae37925ab5cdbfee365dd07bac84cb390\",\"notes\":\"O som voltou ao Compartilhar\",\"createdAt\":1798041301230,\"engine\":\"tauri\"}",
-        "signature": "EmOsSWlGaRACbOck8jDGDQM+wZcnslxcPawKj7NohkQmyXRxnHFIb4wl+Re45zajP1AKvLAjx3Cvy2VCcaFpDQ=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.2\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.2.exe\",\"size\":15182869,\"sha256\":\"2e3c429c20f55b7b56ff69471b9b70a3cedf9584d0cee8b4f7900c87b6fb2908\",\"notes\":\"Conversas mais protegidas\",\"createdAt\":1798355556557,\"engine\":\"tauri\"}",
+        "signature": "lYP4h4YwjQ4pu+SAEVWWkd6V0+hnR6IEkr1EilEQESouaMr40rt6R3auyhbHc4PFe42oSLNrg94TwIDFK9A0BA=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.1/Yoru-Setup-1.4.1.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.2/Yoru-Setup-1.4.2.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0",
-    "versionCode": 1040099,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
-    "size": 41692066,
-    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
