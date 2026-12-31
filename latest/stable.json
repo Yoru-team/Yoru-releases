@@ -1,25 +1,18 @@
 {
-  "version": "1.4.3",
+  "version": "1.4.4",
   "channel": "stable",
   "date": "2026-12-31",
-  "notes": "Seus amigos voltam junto com a chave\n- Amigos e grupos de volta no computador: Em um computador formatado ou novo, entrar com a sua chave de acesso traz amigos, grupos e conversas que estavam guardados na nuvem.\n- A sobreposição sai da frente: Ela some enquanto o Yoru aparece na tela e volta quando você vai para o jogo ou outro programa.\n- Veja quem está assistindo: Enquanto você transmite a tela, quem está assistindo ganha um olho depois do nome na sobreposição.\n- Ensurdecer não corta mais a transmissão: \"Silenciar a transmissão junto\" agora vem desligado. Quem já tinha ligado ou desligado continua como estava.",
+  "notes": "Cortesia na hora, com ticket\n- A cortesia chega na hora: Com o Yoru aberto, cortesia, badge e agradecimento aparecem em segundos. Com ele fechado, chegam assim que você abrir.\n- Ticket na cortesia: A mensagem da Yoru agora vem com um ticket: ele sai do balão, rasga o canhoto e mostra o nível e até quando vale. Clique nele para ver de novo.\n- Imagem que não chegava: Quando uma imagem ou um vídeo chega sem o arquivo, o app pede de novo direto para quem mandou.\n- Fotos da importação do celular: Foto que não baixou quando você trouxe a conta do celular volta a ser tentada.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.3\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.3.exe\",\"size\":15405498,\"sha256\":\"08dd5ac150a51660d1531a5b9f2d95970f00af149c8462f9d757dc23aa25ebf7\",\"notes\":\"Seus amigos voltam junto com a chave\",\"createdAt\":1798686712719,\"engine\":\"tauri\"}",
-        "signature": "xTAGicjKCs5+J2nRRLqa6MHo7zqp7wNiFqbTwxuZ556TOzZTKuG4sDmnQ/Sgqz+bzdaczBzHcqynVBRnUyoGAQ=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.4\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.4.exe\",\"size\":15235597,\"sha256\":\"bf51edb28455ea470079e7c280e0cbdded966f751232dc38adea569bf66ed89e\",\"notes\":\"Cortesia na hora, com ticket\",\"createdAt\":1798694353315,\"engine\":\"tauri\"}",
+        "signature": "u2W4AiE1XUtpJkVezH31DymNrRiW7xBge5GHz7pavZvtUNIU3TROLDbfeelDR6wMX5lCUMtrQWXecW9x8pNIDg=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.3/Yoru-Setup-1.4.3.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.4/Yoru-Setup-1.4.4.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0",
-    "versionCode": 1040099,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
-    "size": 41692066,
-    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
