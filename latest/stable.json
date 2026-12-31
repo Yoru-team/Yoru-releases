@@ -1,25 +1,18 @@
 {
-  "version": "1.4.2",
+  "version": "1.4.3",
   "channel": "stable",
-  "date": "2026-12-27",
-  "notes": "Conversas mais protegidas\n- Aviso quando o histórico volta pela cópia: Se o arquivo das conversas estragar ou sumir, o Yoru volta para a cópia anterior e agora avisa. O aviso fica até você fechar, e o arquivo estragado fica guardado.\n- \"Visto por último\" em dia: A data em que cada amigo esteve online pela última vez voltou a ser atualizada.",
+  "date": "2026-12-31",
+  "notes": "Seus amigos voltam junto com a chave\n- Amigos e grupos de volta no computador: Em um computador formatado ou novo, entrar com a sua chave de acesso traz amigos, grupos e conversas que estavam guardados na nuvem.\n- A sobreposição sai da frente: Ela some enquanto o Yoru aparece na tela e volta quando você vai para o jogo ou outro programa.\n- Veja quem está assistindo: Enquanto você transmite a tela, quem está assistindo ganha um olho depois do nome na sobreposição.\n- Ensurdecer não corta mais a transmissão: \"Silenciar a transmissão junto\" agora vem desligado. Quem já tinha ligado ou desligado continua como estava.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.2\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.2.exe\",\"size\":15182869,\"sha256\":\"2e3c429c20f55b7b56ff69471b9b70a3cedf9584d0cee8b4f7900c87b6fb2908\",\"notes\":\"Conversas mais protegidas\",\"createdAt\":1798355556557,\"engine\":\"tauri\"}",
-        "signature": "lYP4h4YwjQ4pu+SAEVWWkd6V0+hnR6IEkr1EilEQESouaMr40rt6R3auyhbHc4PFe42oSLNrg94TwIDFK9A0BA=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.3\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.3.exe\",\"size\":15405498,\"sha256\":\"08dd5ac150a51660d1531a5b9f2d95970f00af149c8462f9d757dc23aa25ebf7\",\"notes\":\"Seus amigos voltam junto com a chave\",\"createdAt\":1798686712719,\"engine\":\"tauri\"}",
+        "signature": "xTAGicjKCs5+J2nRRLqa6MHo7zqp7wNiFqbTwxuZ556TOzZTKuG4sDmnQ/Sgqz+bzdaczBzHcqynVBRnUyoGAQ=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.2/Yoru-Setup-1.4.2.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.3/Yoru-Setup-1.4.3.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0",
-    "versionCode": 1040099,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
-    "size": 41692066,
-    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
