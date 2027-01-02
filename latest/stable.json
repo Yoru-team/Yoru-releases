@@ -1,25 +1,18 @@
 {
-  "version": "1.4.4",
+  "version": "1.4.5",
   "channel": "stable",
-  "date": "2026-12-31",
-  "notes": "Cortesia na hora, com ticket\n- A cortesia chega na hora: Com o Yoru aberto, cortesia, badge e agradecimento aparecem em segundos. Com ele fechado, chegam assim que você abrir.\n- Ticket na cortesia: A mensagem da Yoru agora vem com um ticket: ele sai do balão, rasga o canhoto e mostra o nível e até quando vale. Clique nele para ver de novo.\n- Imagem que não chegava: Quando uma imagem ou um vídeo chega sem o arquivo, o app pede de novo direto para quem mandou.\n- Fotos da importação do celular: Foto que não baixou quando você trouxe a conta do celular volta a ser tentada.",
+  "date": "2027-01-02",
+  "notes": "Chamada que abre na hora\n- Entrar na chamada sem espera: Ligar, entrar e sair não ficam mais esperando o app terminar de falar com a nuvem.\n- Mensagens longas da Yoru: Recados compridos chegam inteiros, em vez de virarem um agradecimento pronto.",
   "platforms": {
     "win32-x64": {
       "update": {
-        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.4\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.4.exe\",\"size\":15235597,\"sha256\":\"bf51edb28455ea470079e7c280e0cbdded966f751232dc38adea569bf66ed89e\",\"notes\":\"Cortesia na hora, com ticket\",\"createdAt\":1798694353315,\"engine\":\"tauri\"}",
-        "signature": "u2W4AiE1XUtpJkVezH31DymNrRiW7xBge5GHz7pavZvtUNIU3TROLDbfeelDR6wMX5lCUMtrQWXecW9x8pNIDg=="
+        "manifest": "{\"app\":\"telacord\",\"version\":\"1.4.5\",\"platform\":\"win32-x64\",\"fileName\":\"Yoru-Setup-1.4.5.exe\",\"size\":15453394,\"sha256\":\"ff9f2395fbf3580b2008625867e4c85239fda5216dafeedb0aec06ed9a84c454\",\"notes\":\"Chamada que abre na hora\",\"createdAt\":1798851803186,\"engine\":\"tauri\"}",
+        "signature": "Nf3n/3otZi3CM584HIXuTzbhcNYtqHkmtsmhjm67d7JohlCXfpXEgPX0eKf5M7i5woIWe8aKMqe4RUtUgdFTAg=="
       },
-      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.4/Yoru-Setup-1.4.4.exe"
+      "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.5/Yoru-Setup-1.4.5.exe"
     }
   },
   "web": {
     "url": "https://yoruapp.com.br"
-  },
-  "android": {
-    "version": "1.4.0",
-    "versionCode": 1040099,
-    "url": "https://github.com/EmannuelVitor/Yoru-releases/releases/download/v1.4.0/Yoru-1.4.0.apk",
-    "size": 41692066,
-    "sha256": "242819c78f89487c83470ed861cc8e697cfcd7109861d3d35583bf62b1916228"
   }
 }
